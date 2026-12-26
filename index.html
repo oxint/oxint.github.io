@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serkan Çolak – Ağ güvenliği projeleri</title>
+  <meta name="description" content="Serkan Çolak'ın pfSense, Wazuh SIEM ve Linux ile kurduğu ağ güvenliği laboratuvarları, projeleri ve teknik raporları.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oxint.github.io/">
+  <meta property="og:title" content="Serkan Çolak – Ağ güvenliği projeleri">
+  <meta property="og:description" content="pfSense, Wazuh SIEM ve Linux ile kurduğum laboratuvarlar, projeler ve teknik raporlar.">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/139049896?v=4">
+  <meta name="theme-color" content="#10335A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2310335A'/%3E%3Crect x='7' y='14' width='18' height='4' fill='%23E8A317'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Martian+Mono:wdth,wght@75..112.5,400..500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#projeler">İçeriğe geç</a>
+
+  <header class="hero">
+    <nav class="nav wrap" aria-label="Ana menü">
+      <a class="brand" href="#top" id="top">Serkan Çolak</a>
+      <ul>
+        <li><a href="#projeler">Projeler</a></li>
+        <li><a href="#hakkimda">Hakkımda</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+
+    <div class="wrap">
+      <h1>Ağ güvenliği laboratuvarlarım ve projelerim</h1>
+      <p class="lede">Çanakkale Onsekiz Mart Üniversitesi'nde Bilgisayar Programcılığı okuyorum. pfSense, Wazuh SIEM ve Linux ile kurduğum ortamları, yaptığım testleri ve teknik raporlarımı burada paylaşıyorum.</p>
+
+      <figure class="events">
+        <table>
+          <caption>Laboratuvardaki engelleme testinin akışı. Kayıtlar sadeleştirildi, IP adresleri örnektir.</caption>
+          <thead>
+            <tr><th scope="col">Zaman</th><th scope="col">Kaynak</th><th scope="col">Olay</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><time>14:02:09</time></td>
+              <td class="src">kali</td>
+              <td>nc -zv 192.168.1.10 8080</td>
+            </tr>
+            <tr class="is-block">
+              <td><time>14:02:09</time></td>
+              <td class="src">pfsense</td>
+              <td><b>block</b> in opt1 tcp 10.0.10.5 → 192.168.1.10:8080</td>
+            </tr>
+            <tr>
+              <td><time>14:02:10</time></td>
+              <td class="src">syslog</td>
+              <td>pfsense → wazuh-manager, udp/514</td>
+            </tr>
+            <tr class="is-alert">
+              <td><time>14:02:11</time></td>
+              <td class="src">wazuh</td>
+              <td>uyarı: pfSense engellenen bağlantı, kaynak 10.0.10.5</td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section id="projeler" class="section wrap" aria-labelledby="projeler-baslik">
+      <h2 id="projeler-baslik">Projeler</h2>
+      <div id="featured" class="featured"></div>
+
+      <div id="repos-block" class="repos-block" hidden>
+        <h3 class="sub">GitHub'daki diğer repolarım</h3>
+        <ul id="repos" class="repos"></ul>
+      </div>
+    </section>
+
+    <section id="hakkimda" class="about" aria-labelledby="hakkimda-baslik">
+      <div class="wrap about-grid">
+        <div>
+          <h2 id="hakkimda-baslik">Hakkımda</h2>
+          <p>Ağ güvenliği, SOC ve Blue Team alanlarında kendimi geliştiriyorum. Saldırı denemelerini kendi kurduğum sanal laboratuvarda tekrarlayıp güvenlik duvarı ve SIEM kayıtlarında nasıl göründüklerini inceliyorum. Her çalışmayı, karşılaştığım hatalar ve çözümleriyle birlikte raporluyorum.</p>
+          <h3>Kullandığım araçlar</h3>
+          <ul class="tags">
+            <li>Linux</li><li>pfSense</li><li>Wazuh</li><li>SIEM</li><li>Kali Linux</li>
+            <li>Güvenlik duvarı</li><li>Log analizi</li><li>TCP/IP</li><li>Ağ güvenliği</li>
+          </ul>
+        </div>
+        <div class="facts">
+          <h3>Sertifikalar</h3>
+          <ul>
+            <li>Türkiye Siber Vatan Programı <span>2026 dönemi</span></li>
+            <li>Certified Cybersecurity Foundations <span>Hackviser</span></li>
+          </ul>
+          <h3>Topluluk</h3>
+          <ul>
+            <li>ÇOMÜ Siber Güvenlik Topluluğu <span>Yönetim kurulu üyesi</span></li>
+            <li>ÇOMÜ Blockchain Kulübü <span>Yönetim ekibi üyesi</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="iletisim" class="contact" aria-labelledby="iletisim-baslik">
+    <div class="wrap">
+      <h2 id="iletisim-baslik">İletişim</h2>
+      <p>Staj, proje ya da laboratuvar kurulumu hakkında konuşmak istersen LinkedIn'den yazabilirsin.</p>
+      <ul class="contact-links">
+        <li><a href="https://www.linkedin.com/in/serkan-colak-sec">LinkedIn</a><span>linkedin.com/in/serkan-colak-sec</span></li>
+        <li><a href="https://github.com/oxint">GitHub</a><span>github.com/oxint</span></li>
+      </ul>
+      <p class="fine">© <span id="yil">2026</span> Serkan Çolak. Bu site GitHub Pages üzerinde yayınlanıyor.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

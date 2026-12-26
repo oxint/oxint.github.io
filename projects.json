@@ -1,0 +1,36 @@
+{
+  "githubUser": "oxint",
+  "hideRepos": ["oxint", "oxint.github.io"],
+  "featured": [
+    {
+      "title": "pfSense + Wazuh SIEM + Kali Linux güvenlik laboratuvarı",
+      "status": "Tamamlandı",
+      "summary": "Sanal laboratuvarda pfSense, Wazuh SIEM ve Kali Linux'u birbirine bağlayarak güvenlik duvarı günlüklerini merkezi bir SIEM'de topladım ve engellenen bir saldırı denemesini uçtan uca izledim.",
+      "flow": [
+        { "name": "Kali Linux", "role": "Saldırı denemesi" },
+        { "name": "pfSense", "role": "Güvenlik duvarı, ağ geçidi" },
+        { "name": "Wazuh SIEM", "role": "Ubuntu Server" }
+      ],
+      "flowLabels": ["8080/TCP isteği", "Syslog, UDP 514"],
+      "highlights": [
+        "pfSense ile LAN ve OPT1 segmentleri arasında yönlendirme",
+        "pfSense günlüklerinin Syslog (UDP 514) üzerinden Wazuh SIEM'e aktarılması",
+        "Kali Linux'tan 8080/TCP portuna yapılan yetkisiz erişim denemesinin pfSense kuralıyla engellenmesi ve kaydın Wazuh Dashboard'da doğrulanması",
+        "Mimari, komut dökümleri, karşılaşılan hatalar ve çözümlerini içeren teknik rapor"
+      ],
+      "tags": ["pfSense", "Wazuh", "SIEM", "Kali Linux", "Syslog", "Ubuntu Server"],
+      "links": [
+        { "label": "Teknik raporu oku", "url": "https://lnkd.in/dKVR5D8c" }
+      ],
+      "repo": ""
+    },
+    {
+      "title": "Wazuh için pfSense decoder ve alarm kuralları",
+      "status": "Devam ediyor",
+      "summary": "Laboratuvarın bir sonraki adımı: pfSense günlüklerini Wazuh'ta ayrıştıran özel decoder'lar ve alarm kurallarıyla otomatik uyarı (Alerting) ve aktif yanıt (Active Response) kurmak.",
+      "tags": ["Wazuh", "Decoder", "Alarm kuralları", "Active Response"],
+      "links": [],
+      "repo": ""
+    }
+  ]
+}
