@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,96 +10,140 @@
   <meta property="og:title" content="Serkan Çolak – Ağ güvenliği projeleri">
   <meta property="og:description" content="pfSense, Wazuh SIEM ve Linux ile kurduğum laboratuvarlar, projeler ve teknik raporlar.">
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/139049896?v=4">
-  <meta name="theme-color" content="#10335A">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2310335A'/%3E%3Crect x='7' y='14' width='18' height='4' fill='%23E8A317'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0A1524">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A1524'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' rx='4' fill='none' stroke='%234DA3FF' stroke-width='2'/%3E%3Crect x='9' y='14.5' width='14' height='3' rx='1.5' fill='%23F4B740'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Martian+Mono:wdth,wght@75..112.5,400..500&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        var l = localStorage.getItem('lang');
+        if (l !== 'tr' && l !== 'en') l = /^tr\b/i.test(navigator.language || 'tr') ? 'tr' : 'en';
+        d.setAttribute('lang', l);
+      } catch (e) { /* depolama kapalıysa varsayılanlar kalır */ }
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip" href="#projeler">İçeriğe geç</a>
+  <a class="skip" href="#projeler" data-i18n="skip">İçeriğe geç</a>
 
-  <header class="hero">
-    <nav class="nav wrap" aria-label="Ana menü">
-      <a class="brand" href="#top" id="top">Serkan Çolak</a>
-      <ul>
-        <li><a href="#projeler">Projeler</a></li>
-        <li><a href="#hakkimda">Hakkımda</a></li>
-        <li><a href="#iletisim">İletişim</a></li>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Ana menü" data-i18n-aria="nav.label">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Serkan Çolak</a>
+      <ul class="nav-links">
+        <li><a href="#projeler" data-i18n="nav.projects">Projeler</a></li>
+        <li><a href="#hakkimda" data-i18n="nav.about">Hakkımda</a></li>
+        <li><a href="#iletisim" data-i18n="nav.contact">İletişim</a></li>
       </ul>
+      <div class="nav-tools">
+        <div class="lang" role="group" aria-label="Dil seçimi" data-i18n-aria="nav.lang">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="Açık temaya geç">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+      </div>
     </nav>
-
-    <div class="wrap">
-      <h1>Ağ güvenliği laboratuvarlarım ve projelerim</h1>
-      <p class="lede">Çanakkale Onsekiz Mart Üniversitesi'nde Bilgisayar Programcılığı okuyorum. pfSense, Wazuh SIEM ve Linux ile kurduğum ortamları, yaptığım testleri ve teknik raporlarımı burada paylaşıyorum.</p>
-
-      <figure class="events">
-        <table>
-          <caption>Laboratuvardaki engelleme testinin akışı. Kayıtlar sadeleştirildi, IP adresleri örnektir.</caption>
-          <thead>
-            <tr><th scope="col">Zaman</th><th scope="col">Kaynak</th><th scope="col">Olay</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><time>14:02:09</time></td>
-              <td class="src">kali</td>
-              <td>nc -zv 192.168.1.10 8080</td>
-            </tr>
-            <tr class="is-block">
-              <td><time>14:02:09</time></td>
-              <td class="src">pfsense</td>
-              <td><b>block</b> in opt1 tcp 10.0.10.5 → 192.168.1.10:8080</td>
-            </tr>
-            <tr>
-              <td><time>14:02:10</time></td>
-              <td class="src">syslog</td>
-              <td>pfsense → wazuh-manager, udp/514</td>
-            </tr>
-            <tr class="is-alert">
-              <td><time>14:02:11</time></td>
-              <td class="src">wazuh</td>
-              <td>uyarı: pfSense engellenen bağlantı, kaynak 10.0.10.5</td>
-            </tr>
-          </tbody>
-        </table>
-      </figure>
-    </div>
   </header>
+
+  <div class="top">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Serkan Çolak</h1>
+        <p class="hero-role" data-i18n="hero.role">ÇOMÜ'de Bilgisayar Programcılığı öğrencisiyim. Blue Team ve SOC alanına odaklanıyorum.</p>
+        <p class="hero-lede" data-i18n="hero.lede">pfSense, Wazuh SIEM ve Linux ile kurduğum sanal laboratuvarlarda saldırı denemelerini tekrarlıyor, güvenlik duvarı ve SIEM kayıtlarında nasıl göründüklerini raporluyorum.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projeler" data-i18n="hero.ctaProjects">Projeleri gör</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/serkan-colak-sec" data-i18n="hero.ctaLinkedin">LinkedIn'de bağlan</a>
+        </div>
+      </div>
+
+      <div class="panel map-panel">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="map.title">Laboratuvar haritası</h2>
+          <span class="panel-sub" data-i18n="map.hint">Ayrıntı için bir cihaza tıkla</span>
+        </div>
+        <div id="netmap" class="netmap">
+          <p class="netmap-fallback" data-i18n="map.fallback">Kali Linux (OPT1) → pfSense: 8080/TCP isteği engellendi. pfSense → Wazuh SIEM: Syslog, UDP 514.</p>
+        </div>
+        <div id="node-detail" class="node-detail" aria-live="polite"></div>
+        <p class="panel-foot" data-i18n="map.note">Laboratuvardaki engelleme testinin canlandırması. IP adresleri örnektir.</p>
+      </div>
+    </section>
+
+    <section class="strip wrap" aria-label="Olay akışı ve özet">
+      <div class="panel feed-panel">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="feed.title">Olay akışı</h2>
+          <span class="panel-sub" data-i18n="feed.sub">Haritadaki testten gelen kayıtlar</span>
+        </div>
+        <ol id="feed" class="feed" aria-live="off"></ol>
+      </div>
+      <div class="panel summary-panel">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="summary.title">Özet</h2>
+        </div>
+        <dl class="summary">
+          <div><dt data-i18n="summary.projects">Projeler</dt><dd id="sum-projects">2</dd></div>
+          <div><dt data-i18n="summary.certs">Sertifikalar</dt><dd>2</dd></div>
+          <div><dt data-i18n="summary.community">Topluluk görevleri</dt><dd>2</dd></div>
+          <div class="is-amber"><dt data-i18n="summary.blocked">Haritada engellenen deneme</dt><dd id="blocked-count">0</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
 
   <main>
     <section id="projeler" class="section wrap" aria-labelledby="projeler-baslik">
-      <h2 id="projeler-baslik">Projeler</h2>
-      <div id="featured" class="featured"></div>
+      <div class="section-head">
+        <h2 id="projeler-baslik" data-i18n="projects.title">Projeler</h2>
+        <p data-i18n="projects.sub">Kurduğum laboratuvarlar, yaptığım testler ve teknik raporlar.</p>
+      </div>
+      <div id="cards" class="cards"></div>
 
-      <div id="repos-block" class="repos-block" hidden>
-        <h3 class="sub">GitHub'daki diğer repolarım</h3>
+      <div id="repos-block" class="panel repos-panel" hidden>
+        <div class="panel-head">
+          <h3 class="panel-title" data-i18n="repos.title">GitHub repolarım</h3>
+          <span class="panel-sub" data-i18n="repos.sub">Herkese açık repolar, son güncellenen üstte</span>
+        </div>
         <ul id="repos" class="repos"></ul>
       </div>
     </section>
 
-    <section id="hakkimda" class="about" aria-labelledby="hakkimda-baslik">
-      <div class="wrap about-grid">
-        <div>
-          <h2 id="hakkimda-baslik">Hakkımda</h2>
-          <p>Ağ güvenliği, SOC ve Blue Team alanlarında kendimi geliştiriyorum. Saldırı denemelerini kendi kurduğum sanal laboratuvarda tekrarlayıp güvenlik duvarı ve SIEM kayıtlarında nasıl göründüklerini inceliyorum. Her çalışmayı, karşılaştığım hatalar ve çözümleriyle birlikte raporluyorum.</p>
-          <h3>Kullandığım araçlar</h3>
+    <section id="hakkimda" class="section wrap" aria-labelledby="hakkimda-baslik">
+      <div class="section-head">
+        <h2 id="hakkimda-baslik" data-i18n="about.title">Hakkımda</h2>
+      </div>
+      <div class="about-grid">
+        <div class="panel about-main">
+          <p data-i18n="about.text">Ağ güvenliği, SOC ve Blue Team alanlarında kendimi geliştiriyorum. Her çalışmayı kendi kurduğum laboratuvarda deniyor, karşılaştığım hatalar ve çözümleriyle birlikte raporluyorum.</p>
+          <h3 data-i18n="about.tools">Kullandığım araçlar</h3>
           <ul class="tags">
             <li>Linux</li><li>pfSense</li><li>Wazuh</li><li>SIEM</li><li>Kali Linux</li>
-            <li>Güvenlik duvarı</li><li>Log analizi</li><li>TCP/IP</li><li>Ağ güvenliği</li>
+            <li data-i18n="tool.firewall">Güvenlik duvarı</li><li data-i18n="tool.logs">Log analizi</li>
+            <li>TCP/IP</li><li data-i18n="tool.netsec">Ağ güvenliği</li>
           </ul>
         </div>
-        <div class="facts">
-          <h3>Sertifikalar</h3>
-          <ul>
-            <li>Türkiye Siber Vatan Programı <span>2026 dönemi</span></li>
-            <li>Certified Cybersecurity Foundations <span>Hackviser</span></li>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title" data-i18n="certs.title">Sertifikalar</h3></div>
+          <ul class="facts">
+            <li><strong data-i18n="cert1.name">Türkiye Siber Vatan Programı</strong><span data-i18n="cert1.sub">2026 dönemi</span></li>
+            <li><strong data-i18n="cert2.name">Certified Cybersecurity Foundations</strong><span data-i18n="cert2.sub">Hackviser</span></li>
           </ul>
-          <h3>Topluluk</h3>
-          <ul>
-            <li>ÇOMÜ Siber Güvenlik Topluluğu <span>Yönetim kurulu üyesi</span></li>
-            <li>ÇOMÜ Blockchain Kulübü <span>Yönetim ekibi üyesi</span></li>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title" data-i18n="community.title">Topluluk</h3></div>
+          <ul class="facts">
+            <li><strong data-i18n="comm1.name">ÇOMÜ Siber Güvenlik Topluluğu</strong><span data-i18n="comm1.role">Yönetim kurulu üyesi</span></li>
+            <li><strong data-i18n="comm2.name">ÇOMÜ Blockchain Kulübü</strong><span data-i18n="comm2.role">Yönetim ekibi üyesi</span></li>
           </ul>
         </div>
       </div>
@@ -108,16 +152,31 @@
 
   <footer id="iletisim" class="contact" aria-labelledby="iletisim-baslik">
     <div class="wrap">
-      <h2 id="iletisim-baslik">İletişim</h2>
-      <p>Staj, proje ya da laboratuvar kurulumu hakkında konuşmak istersen LinkedIn'den yazabilirsin.</p>
+      <h2 id="iletisim-baslik" data-i18n="contact.title">İletişim</h2>
+      <p data-i18n="contact.text">Staj, proje ya da laboratuvar kurulumu hakkında konuşmak istersen LinkedIn'den yazabilirsin.</p>
       <ul class="contact-links">
         <li><a href="https://www.linkedin.com/in/serkan-colak-sec">LinkedIn</a><span>linkedin.com/in/serkan-colak-sec</span></li>
         <li><a href="https://github.com/oxint">GitHub</a><span>github.com/oxint</span></li>
       </ul>
-      <p class="fine">© <span id="yil">2026</span> Serkan Çolak. Bu site GitHub Pages üzerinde yayınlanıyor.</p>
+      <p class="fine">© <span id="yil">2026</span> Serkan Çolak. <span data-i18n="footer.fine">Bu site GitHub Pages üzerinde yayınlanıyor.</span></p>
     </div>
   </footer>
 
+  <dialog id="lightbox" class="lightbox" aria-label="Görsel görüntüleyici" data-i18n-aria="lb.label">
+    <figure>
+      <img id="lb-img" src="data:," alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <div class="lb-bar">
+      <span id="lb-count" class="lb-count"></span>
+      <button type="button" id="lb-prev" data-i18n="lb.prev">Önceki</button>
+      <button type="button" id="lb-next" data-i18n="lb.next">Sonraki</button>
+      <button type="button" id="lb-close" data-i18n="lb.close" autofocus>Kapat</button>
+    </div>
+  </dialog>
+
+  <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="map.js" defer></script>
 </body>
 </html>

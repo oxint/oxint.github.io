@@ -3,32 +3,65 @@
   "hideRepos": ["oxint", "oxint.github.io"],
   "featured": [
     {
-      "title": "pfSense + Wazuh SIEM + Kali Linux güvenlik laboratuvarı",
-      "status": "Tamamlandı",
-      "summary": "Sanal laboratuvarda pfSense, Wazuh SIEM ve Kali Linux'u birbirine bağlayarak güvenlik duvarı günlüklerini merkezi bir SIEM'de topladım ve engellenen bir saldırı denemesini uçtan uca izledim.",
+      "title": {
+        "tr": "pfSense + Wazuh SIEM + Kali Linux güvenlik laboratuvarı",
+        "en": "pfSense + Wazuh SIEM + Kali Linux security lab"
+      },
+      "status": "done",
+      "summary": {
+        "tr": "Sanal laboratuvarda pfSense, Wazuh SIEM ve Kali Linux'u birbirine bağlayarak güvenlik duvarı günlüklerini merkezi bir SIEM'de topladım ve engellenen bir saldırı denemesini uçtan uca izledim.",
+        "en": "I connected pfSense, Wazuh SIEM and Kali Linux in a virtual lab, collected firewall logs in a central SIEM and traced a blocked attack attempt end to end."
+      },
+      "highlights": {
+        "tr": [
+          "pfSense ile LAN ve OPT1 segmentleri arasında yönlendirme",
+          "pfSense günlüklerinin Syslog (UDP 514) üzerinden Wazuh SIEM'e aktarılması",
+          "Kali Linux'tan 8080/TCP portuna yapılan yetkisiz erişim denemesinin pfSense kuralıyla engellenmesi ve kaydın Wazuh Dashboard'da doğrulanması",
+          "Mimari, komut dökümleri, karşılaşılan hatalar ve çözümlerini içeren teknik rapor"
+        ],
+        "en": [
+          "Routing between the LAN and OPT1 segments with pfSense",
+          "Forwarding pfSense logs to Wazuh SIEM over Syslog (UDP 514)",
+          "Blocking an unauthorised 8080/TCP attempt from Kali Linux with a pfSense rule and verifying the event in the Wazuh Dashboard",
+          "A technical report covering the architecture, command logs, the errors I hit and how I fixed them"
+        ]
+      },
       "flow": [
-        { "name": "Kali Linux", "role": "Saldırı denemesi" },
-        { "name": "pfSense", "role": "Güvenlik duvarı, ağ geçidi" },
-        { "name": "Wazuh SIEM", "role": "Ubuntu Server" }
+        { "name": "Kali Linux", "role": { "tr": "Saldırı denemesi", "en": "Attack attempt" } },
+        { "name": "pfSense", "role": { "tr": "Güvenlik duvarı", "en": "Firewall" } },
+        { "name": "Wazuh SIEM", "role": { "tr": "Ubuntu Server", "en": "Ubuntu Server" } }
       ],
-      "flowLabels": ["8080/TCP isteği", "Syslog, UDP 514"],
-      "highlights": [
-        "pfSense ile LAN ve OPT1 segmentleri arasında yönlendirme",
-        "pfSense günlüklerinin Syslog (UDP 514) üzerinden Wazuh SIEM'e aktarılması",
-        "Kali Linux'tan 8080/TCP portuna yapılan yetkisiz erişim denemesinin pfSense kuralıyla engellenmesi ve kaydın Wazuh Dashboard'da doğrulanması",
-        "Mimari, komut dökümleri, karşılaşılan hatalar ve çözümlerini içeren teknik rapor"
+      "flowLabels": [
+        { "tr": "8080/TCP isteği engellendi", "en": "8080/TCP request blocked" },
+        { "tr": "Syslog, UDP 514", "en": "Syslog, UDP 514" }
       ],
+      "images": [],
       "tags": ["pfSense", "Wazuh", "SIEM", "Kali Linux", "Syslog", "Ubuntu Server"],
       "links": [
-        { "label": "Teknik raporu oku", "url": "https://lnkd.in/dKVR5D8c" }
+        {
+          "label": { "tr": "Teknik raporu oku", "en": "Read the technical report (in Turkish)" },
+          "url": "https://lnkd.in/dKVR5D8c"
+        }
       ],
       "repo": ""
     },
     {
-      "title": "Wazuh için pfSense decoder ve alarm kuralları",
-      "status": "Devam ediyor",
-      "summary": "Laboratuvarın bir sonraki adımı: pfSense günlüklerini Wazuh'ta ayrıştıran özel decoder'lar ve alarm kurallarıyla otomatik uyarı (Alerting) ve aktif yanıt (Active Response) kurmak.",
-      "tags": ["Wazuh", "Decoder", "Alarm kuralları", "Active Response"],
+      "title": {
+        "tr": "Wazuh için pfSense decoder ve alarm kuralları",
+        "en": "pfSense decoders and alert rules for Wazuh"
+      },
+      "status": "wip",
+      "summary": {
+        "tr": "Laboratuvarın bir sonraki adımı: pfSense günlüklerini Wazuh'ta ayrıştıran özel decoder'lar ve alarm kurallarıyla otomatik uyarı (Alerting) ve aktif yanıt (Active Response) kurmak.",
+        "en": "The lab's next step: custom decoders that parse pfSense logs in Wazuh, plus alert rules for automatic alerting and Active Response."
+      },
+      "images": [],
+      "tags": [
+        "Wazuh",
+        { "tr": "Decoder", "en": "Decoders" },
+        { "tr": "Alarm kuralları", "en": "Alert rules" },
+        "Active Response"
+      ],
       "links": [],
       "repo": ""
     }
