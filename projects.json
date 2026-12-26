@@ -1,6 +1,9 @@
 {
   "githubUser": "oxint",
-  "hideRepos": ["oxint", "oxint.github.io"],
+  "hideRepos": [
+    "oxint",
+    "oxint.github.io"
+  ],
   "featured": [
     {
       "title": {
@@ -27,19 +30,55 @@
         ]
       },
       "flow": [
-        { "name": "Kali Linux", "role": { "tr": "Saldırı denemesi", "en": "Attack attempt" } },
-        { "name": "pfSense", "role": { "tr": "Güvenlik duvarı", "en": "Firewall" } },
-        { "name": "Wazuh SIEM", "role": { "tr": "Ubuntu Server", "en": "Ubuntu Server" } }
+        {
+          "name": "Kali Linux",
+          "role": {
+            "tr": "Saldırı denemesi",
+            "en": "Attack attempt"
+          },
+          "tone": "threat"
+        },
+        {
+          "name": "pfSense",
+          "role": {
+            "tr": "Güvenlik duvarı",
+            "en": "Firewall"
+          }
+        },
+        {
+          "name": "Wazuh SIEM",
+          "role": {
+            "tr": "Ubuntu Server",
+            "en": "Ubuntu Server"
+          },
+          "tone": "alert"
+        }
       ],
       "flowLabels": [
-        { "tr": "8080/TCP isteği engellendi", "en": "8080/TCP request blocked" },
-        { "tr": "Syslog, UDP 514", "en": "Syslog, UDP 514" }
+        {
+          "tr": "8080/TCP isteği engellendi",
+          "en": "8080/TCP request blocked"
+        },
+        {
+          "tr": "Syslog, UDP 514",
+          "en": "Syslog, UDP 514"
+        }
       ],
       "images": [],
-      "tags": ["pfSense", "Wazuh", "SIEM", "Kali Linux", "Syslog", "Ubuntu Server"],
+      "tags": [
+        "pfSense",
+        "Wazuh",
+        "SIEM",
+        "Kali Linux",
+        "Syslog",
+        "Ubuntu Server"
+      ],
       "links": [
         {
-          "label": { "tr": "Teknik raporu oku", "en": "Read the technical report (in Turkish)" },
+          "label": {
+            "tr": "Teknik raporu oku",
+            "en": "Read the technical report (in Turkish)"
+          },
           "url": "https://lnkd.in/dKVR5D8c"
         }
       ],
@@ -55,11 +94,58 @@
         "tr": "Laboratuvarın bir sonraki adımı: pfSense günlüklerini Wazuh'ta ayrıştıran özel decoder'lar ve alarm kurallarıyla otomatik uyarı (Alerting) ve aktif yanıt (Active Response) kurmak.",
         "en": "The lab's next step: custom decoders that parse pfSense logs in Wazuh, plus alert rules for automatic alerting and Active Response."
       },
+      "flowTitle": {
+        "tr": "Planlanan akış",
+        "en": "Planned flow"
+      },
+      "flow": [
+        {
+          "name": "pfSense filterlog",
+          "role": {
+            "tr": "Ham kayıt",
+            "en": "Raw log"
+          }
+        },
+        {
+          "name": {
+            "tr": "Özel decoder",
+            "en": "Custom decoder"
+          },
+          "role": {
+            "tr": "Alanları ayırır",
+            "en": "Extracts the fields"
+          }
+        },
+        {
+          "name": {
+            "tr": "Alarm kuralları",
+            "en": "Alert rules"
+          },
+          "role": {
+            "tr": "Uyarı üretir",
+            "en": "Raises alerts"
+          },
+          "tone": "alert"
+        },
+        {
+          "name": "Active Response",
+          "role": {
+            "tr": "Otomatik yanıt",
+            "en": "Automatic response"
+          }
+        }
+      ],
       "images": [],
       "tags": [
         "Wazuh",
-        { "tr": "Decoder", "en": "Decoders" },
-        { "tr": "Alarm kuralları", "en": "Alert rules" },
+        {
+          "tr": "Decoder",
+          "en": "Decoders"
+        },
+        {
+          "tr": "Alarm kuralları",
+          "en": "Alert rules"
+        },
         "Active Response"
       ],
       "links": [],

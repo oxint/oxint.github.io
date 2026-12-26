@@ -2,13 +2,11 @@
 
 Projelerimi yayınladığım kişisel site: **https://oxint.github.io**
 
-Site düz HTML, CSS ve JavaScript'ten oluşur; derleme adımı yoktur. GitHub Pages `main` dalını doğrudan yayınlar. Bir değişikliği kaydettikten yaklaşık bir dakika sonra site güncellenir.
-
-Sitede koyu/açık tema düğmesi ve TR/EN dil seçimi vardır. Ziyaretçinin seçimi tarayıcısında hatırlanır.
+Sitenin girişinde pfSense + Wazuh laboratuvarımın 3D bir modeli var. Sayfayı kaydırdıkça kamera bir saldırı denemesinin dört adımını gezer: Kali'nin bağlantı denemesi, pfSense'in engellemesi, kaydın Syslog ile Wazuh'a gitmesi ve Wazuh'un olayı kuralla eşleştirmesi. Ayrıca koyu/açık tema, TR/EN dil seçimi ve `Ctrl K` ile açılan bir komut menüsü vardır.
 
 ## Yeni proje eklemek
 
-İki yol var:
+Proje eklemek için derleme gerekmez. İki yol var:
 
 **1. GitHub'da herkese açık bir repo aç.** Site, hesabımdaki herkese açık repoları kendiliğinden "GitHub repolarım" listesine ekler. Fork'lar ve arşivlenmiş repolar listelenmez. Repo açıklaması (description) ve web sitesi (homepage) alanlarını doldurursan listede onlar da görünür.
 
@@ -23,29 +21,30 @@ Sitede koyu/açık tema düğmesi ve TR/EN dil seçimi vardır. Ziyaretçinin se
     "tr": ["Öne çıkan bir madde", "Bir madde daha"],
     "en": ["A highlight", "Another one"]
   },
+  "flowTitle": { "tr": "Mimari", "en": "Architecture" },
   "flow": [
-    { "name": "Kaynak", "role": { "tr": "Ne yaptığı", "en": "What it does" } },
-    { "name": "Hedef", "role": { "tr": "Ne yaptığı", "en": "What it does" } }
+    { "name": "Kali Linux", "role": { "tr": "Saldırı denemesi", "en": "Attack attempt" }, "tone": "threat" },
+    { "name": "Wazuh SIEM", "role": "Ubuntu Server", "tone": "alert" }
   ],
   "flowLabels": [{ "tr": "Aradaki bağlantı", "en": "The link between them" }],
   "images": [
     {
       "src": "images/proje-adi/ekran-1.png",
       "alt": { "tr": "Görselin kısa tarifi", "en": "Short description" },
-      "caption": { "tr": "Görselin altında çıkan yazı", "en": "Caption under the image" }
+      "caption": { "tr": "Büyütünce altında çıkan yazı", "en": "Caption in the viewer" }
     }
   ],
   "tags": ["Linux", "Wazuh", { "tr": "Log analizi", "en": "Log analysis" }],
   "links": [{ "label": { "tr": "Raporu oku", "en": "Read the report" }, "url": "https://..." }],
-  "repo": "oxint/repo-adi"
+  "repo": "https://github.com/oxint/repo-adi"
 }
 ```
 
 - Metin alanları ya düz yazı (`"Wazuh"`) ya da iki dilli (`{ "tr": "...", "en": "..." }`) olabilir. İngilizcesini yazmazsan Türkçesi gösterilir.
-- `status`: `done` (Tamamlandı, düz çerçeve) ya da `wip` (Devam ediyor, kesik çizgili çerçeve).
+- `status`: `done` (Tamamlandı) ya da `wip` (Devam ediyor).
 - `images`: ekran görüntülerini repoda `images/` klasörüne yükle ve yolunu buraya yaz. Görsel varsa kartta büyütülebilir bir galeri çıkar. Görsel yoksa `flow` alanındaki akış şeması gösterilir.
-- `flow` ve `flowLabels` isteğe bağlıdır. Etiket sayısı, adım sayısından bir eksik olmalı.
-- `repo` doluysa projeye "Kaynak kodu GitHub'da" bağlantısı eklenir ve o repo alttaki listede ikinci kez gösterilmez.
+- `flow`, `flowTitle` ve `flowLabels` isteğe bağlıdır. `tone` bir kutuyu renklendirir: `threat` kırmızı, `alert` kehribar. Etiket sayısı, adım sayısından bir eksik olmalı.
+- `repo` doluysa projeye "Kaynak kodu" düğmesi eklenir.
 - Listede görünmesini istemediğin repoları `hideRepos` içine yaz.
 
 > JSON'da öğelerin arasına virgül koymayı ve son öğeden sonra virgül bırakmamayı unutma. Dosya bozulursa sitede "Proje listesi şu an yüklenemedi" yazar. Kontrol için: https://jsonlint.com
@@ -57,9 +56,21 @@ Sitede koyu/açık tema düğmesi ve TR/EN dil seçimi vardır. Ziyaretçinin se
 
 PNG, JPG ya da WebP kullan. Genişliği 1600 pikseli geçmeyen görseller sayfayı hızlı tutar.
 
-## Sabit metinler
+## Metinleri ve tasarımı değiştirmek
 
-Başlık, hakkımda, sertifikalar gibi sabit metinlerin iki dildeki hâli [`i18n.js`](i18n.js) dosyasında durur. Bir metni değiştirirken iki dildekini de güncelle.
+Arayüz kodu `src/` klasöründedir ve tarayıcıya giden dosyalar `assets/js/` içine derlenir. `src/` altındaki bir dosyayı değiştirdiysen derlemeyi çalıştırıp `assets/js/` klasörünü de commit'le:
+
+```powershell
+npm install
+```
+
+```powershell
+npm run build
+```
+
+- Sabit metinlerin iki dildeki hâli [`src/i18n.js`](src/i18n.js) dosyasındadır. Bir metni değiştirirken iki dildekini de güncelle. Aynı metnin Türkçesi `index.html` içinde de durur; arama motorları ve JavaScript'in yüklenmediği durumlar için onu da güncelle.
+- Renkler ve yazı tipleri [`assets/css/site.css`](assets/css/site.css) dosyasının başındadır. CSS değişikliği derleme gerektirmez.
+- 3D sahnenin cihazları, renkleri ve kamera durakları [`src/scene.js`](src/scene.js) içindedir.
 
 ## Bilgisayarda önizleme
 
@@ -67,15 +78,18 @@ Başlık, hakkımda, sertifikalar gibi sabit metinlerin iki dildeki hâli [`i18n
 python -m http.server 8000
 ```
 
-Ardından tarayıcıda `http://localhost:8000` adresini aç. `projects.json` dosyası `file://` ile açılan sayfada okunamaz, bu yüzden küçük bir sunucu gerekir.
+Ardından tarayıcıda `http://localhost:8000` adresini aç. `projects.json` ve modüller `file://` ile açılan sayfada çalışmaz, bu yüzden küçük bir sunucu gerekir.
 
 ## Dosyalar
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `index.html` | Sayfa iskeleti |
+| `index.html` | Sayfa iskeleti ve metinlerin Türkçe hâli |
 | `projects.json` | Öne çıkan projeler ve ayarlar |
-| `i18n.js` | Sabit metinlerin Türkçe ve İngilizce hâli |
-| `app.js` | Dil, tema, proje kartları, galeri ve GitHub repoları |
-| `map.js` | Giriş bölümündeki laboratuvar haritası ve olay akışı |
-| `style.css` | Görünüm, koyu ve açık tema |
+| `assets/css/site.css` | Görünüm, koyu ve açık tema |
+| `src/main.js` | Dil, tema, kaydırma, adım adım anlatım, proje kartları, galeri, komut menüsü |
+| `src/scene.js` | three.js ile laboratuvarın 3D sahnesi |
+| `src/i18n.js` | Sabit metinlerin Türkçe ve İngilizce hâli |
+| `assets/js/` | `npm run build` çıktısı; tarayıcı bu dosyaları yükler |
+
+Kullanılan kütüphaneler: [three.js](https://threejs.org) (3D sahne), [GSAP](https://gsap.com) ve ScrollTrigger (kaydırmaya bağlı anlatım ve açılış animasyonu), [Lenis](https://lenis.darkroom.engineering) (yumuşak kaydırma), [esbuild](https://esbuild.github.io) (derleme).
