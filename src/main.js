@@ -360,6 +360,7 @@ function renderCase(p, i) {
     if (url) links.push(h('a', { class: lead ? 'btn btn-primary' : 'btn btn-ghost', href: url, target: '_blank', rel: 'noopener' }, tv(l.label), svg(ICON.ext)));
   }
   if (p.repo && safeUrl(p.repo)) links.push(h('a', { class: 'btn btn-ghost', href: safeUrl(p.repo), target: '_blank', rel: 'noopener' }, t('case.source'), svg(ICON.ext)));
+  if (p.id) links.push(h('a', { class: 'btn btn-ghost', href: `projeler/?p=${encodeURIComponent(p.id)}` }, t('pj.open'), svg(ICON.arrow)));
 
   const hl = tv(p.highlights);
   const body = h('div', { class: 'case-body' },
@@ -383,7 +384,8 @@ function renderCases() {
     if (state.configError) host.replaceChildren(h('p', { class: 'notice' }, t('projects.error')));
     return;
   }
-  host.replaceChildren(...(state.config.featured || []).map(renderCase));
+  host.replaceChildren(...(state.config.featured || []).map(renderCase),
+    h('p', { class: 'cases-more' }, h('a', { class: 'btn btn-ghost', href: 'projeler/' }, t('projects.all'), svg(ICON.arrow))));
 }
 
 function renderRepos() {
@@ -487,6 +489,7 @@ function commands() {
   return [
     { g: 'gNav', label: t('cmd.story'), run: () => go('#olay') },
     { g: 'gNav', label: t('cmd.projects'), run: () => go('#projeler') },
+    { g: 'gNav', label: t('cmd.allProjects'), run: () => { location.href = 'projeler/'; } },
     { g: 'gNav', label: t('cmd.skills'), run: () => go('#yetkinlik') },
     { g: 'gNav', label: t('cmd.about'), run: () => go('#hakkimda') },
     { g: 'gNav', label: t('cmd.contact'), run: () => go('#iletisim') },

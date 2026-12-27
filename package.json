@@ -4,7 +4,7 @@
   "description": "Serkan Çolak proje sitesi",
   "scripts": {
     "prebuild": "node -e \"require('fs').rmSync('assets/js',{recursive:true,force:true})\"",
-    "build": "esbuild src/main.js --bundle --minify --format=esm --splitting --target=es2020 --outdir=assets/js --chunk-names=chunks/[name]-[hash] --legal-comments=none",
+    "build": "esbuild src/main.js src/projeler.js --bundle --minify --format=esm --splitting --target=es2020 --outdir=assets/js --chunk-names=chunks/[name]-[hash] --legal-comments=none",
     "watch": "npm run build -- --watch"
   },
   "devDependencies": {

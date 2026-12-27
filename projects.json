@@ -6,15 +6,46 @@
   ],
   "featured": [
     {
+      "id": "pfsense-wazuh-lab",
+      "aliases": [
+        "wazuh-pfsense-kurallari"
+      ],
+      "team": "purple",
       "title": {
         "tr": "pfSense + Wazuh SIEM + Kali Linux güvenlik laboratuvarı",
         "en": "pfSense + Wazuh SIEM + Kali Linux security lab"
       },
-      "status": "done",
-      "summary": {
-        "tr": "Sanal laboratuvarda pfSense, Wazuh SIEM ve Kali Linux'u birbirine bağlayarak güvenlik duvarı günlüklerini merkezi bir SIEM'de topladım ve engellenen bir saldırı denemesini uçtan uca izledim.",
-        "en": "I connected pfSense, Wazuh SIEM and Kali Linux in a virtual lab, collected firewall logs in a central SIEM and traced a blocked attack attempt end to end."
+      "short": {
+        "tr": "pfSense + Wazuh lab",
+        "en": "pfSense + Wazuh lab"
       },
+      "status": "wip",
+      "summary": {
+        "tr": "Sanal laboratuvarda pfSense, Wazuh SIEM ve Kali Linux'u birbirine bağlayarak güvenlik duvarı günlüklerini merkezi bir SIEM'de topladım ve engellenen bir saldırı denemesini uçtan uca izledim. Şimdi bu olaylar için alarm sistemini ekliyorum.",
+        "en": "I connected pfSense, Wazuh SIEM and Kali Linux in a virtual lab, collected firewall logs in a central SIEM and traced a blocked attack attempt end to end. Now I am adding an alert system for these events."
+      },
+      "phases": [
+        {
+          "id": "kurulum",
+          "title": {
+            "tr": "Laboratuvar kurulumu",
+            "en": "Building the lab"
+          },
+          "status": "done"
+        },
+        {
+          "id": "alarm",
+          "title": {
+            "tr": "Alarm sistemi ekleme",
+            "en": "Adding the alert system"
+          },
+          "status": "wip",
+          "text": {
+            "tr": "Laboratuvarın bir sonraki adımı: pfSense günlüklerini Wazuh'ta ayrıştıran özel decoder'lar, alarm kuralları ve otomatik yanıt (Active Response).",
+            "en": "The lab's next step: custom decoders that parse pfSense logs in Wazuh, alert rules and automatic response (Active Response)."
+          }
+        }
+      ],
       "highlights": {
         "tr": [
           "pfSense ile LAN ve OPT1 segmentleri arasında yönlendirme",
@@ -64,6 +95,180 @@
           "en": "Syslog, UDP 514"
         }
       ],
+      "stepsTitle": {
+        "tr": "Laboratuvar adım adım",
+        "en": "The lab, step by step"
+      },
+      "steps": [
+        {
+          "tag": {
+            "tr": "Ağ",
+            "en": "Network"
+          },
+          "focus": [
+            0,
+            1
+          ],
+          "title": {
+            "tr": "Saldırganı ayrı bir segmentte tuttum",
+            "en": "I kept the attacker in its own segment"
+          },
+          "text": {
+            "tr": "pfSense iki ağ arasında yönlendirme yapıyor: Kali Linux OPT1 segmentinde, Wazuh ve web sunucusu LAN'da. Böylece saldırı trafiği her zaman güvenlik duvarından geçiyor.",
+            "en": "pfSense routes between two networks: Kali Linux sits in the OPT1 segment, Wazuh and the web server in the LAN. That way attack traffic always passes through the firewall."
+          },
+          "code": {
+            "icon": "#",
+            "title": {
+              "tr": "Örnek adresleme",
+              "en": "Example addressing"
+            },
+            "body": {
+              "tr": "OPT1  {key:10.0.10.0/24}    Kali Linux\nLAN   {key:192.168.1.0/24}  Wazuh, web sunucusu",
+              "en": "OPT1  {key:10.0.10.0/24}    Kali Linux\nLAN   {key:192.168.1.0/24}  Wazuh, web server"
+            }
+          },
+          "phase": "kurulum"
+        },
+        {
+          "tag": {
+            "tr": "Kayıt",
+            "en": "Logging"
+          },
+          "focus": [
+            1,
+            2
+          ],
+          "title": {
+            "tr": "pfSense günlüklerini Wazuh'a aktardım",
+            "en": "I forwarded pfSense logs to Wazuh"
+          },
+          "text": {
+            "tr": "pfSense'in uzak günlük ayarıyla filterlog kayıtları Syslog üzerinden (UDP 514) Ubuntu Server'daki Wazuh'a gidiyor. Wazuh yalnızca pfSense'in adresinden gelen kayıtları kabul ediyor.",
+            "en": "With pfSense remote logging, filterlog entries go to Wazuh on Ubuntu Server over Syslog (UDP 514). Wazuh only accepts logs from the pfSense address."
+          },
+          "code": {
+            "icon": "</>",
+            "title": "/var/ossec/etc/ossec.conf",
+            "body": "{tag:<remote>}\n  {tag:<connection>}syslog{tag:</connection>}\n  {tag:<port>}{hl:514}{tag:</port>}\n  {tag:<protocol>}udp{tag:</protocol>}\n  {tag:<allowed-ips>}192.168.1.1{tag:</allowed-ips>}\n{tag:</remote>}"
+          },
+          "phase": "kurulum"
+        },
+        {
+          "tag": {
+            "tr": "Deneme",
+            "en": "Attempt"
+          },
+          "tone": "threat",
+          "focus": [
+            0,
+            1
+          ],
+          "title": {
+            "tr": "8080/TCP denemesini kuralla engelledim",
+            "en": "I blocked the 8080/TCP attempt with a rule"
+          },
+          "text": {
+            "tr": "OPT1'den LAN'daki web sunucusunun 8080 portuna giden TCP trafiğini engelleyen ve her eşleşmeyi kayda geçiren bir kural yazdım. Kali'den yapılan deneme zaman aşımına uğruyor.",
+            "en": "I wrote a rule that blocks TCP traffic from OPT1 to port 8080 on the LAN web server and logs every match. The attempt from Kali times out."
+          },
+          "code": {
+            "icon": ">_",
+            "title": {
+              "tr": "Kali terminali",
+              "en": "Kali terminal"
+            },
+            "body": "{prompt:kali@lab:~$} curl -m 5 http://192.168.1.10:{hl:8080}\n{err:curl: (28) Connection timed out after 5001 milliseconds}"
+          },
+          "phase": "kurulum"
+        },
+        {
+          "tag": {
+            "tr": "Tespit",
+            "en": "Detection"
+          },
+          "tone": "alert",
+          "focus": [
+            2
+          ],
+          "title": {
+            "tr": "Olayı Wazuh'ta doğruladım",
+            "en": "I verified the event in Wazuh"
+          },
+          "text": {
+            "tr": "Wazuh'un pf decoder'ı kaydı kaynak, hedef, port ve eylem alanlarına ayırıyor; 87701 kuralı engellemeyi tanıyor. Sonuçları, karşılaştığım hatalar ve çözümleriyle birlikte teknik raporda topladım.",
+            "en": "Wazuh's pf decoder splits the entry into source, destination, port and action fields, and rule 87701 recognises the block. I collected the results, the errors I hit and how I fixed them in a technical report."
+          },
+          "code": {
+            "icon": ">_",
+            "title": "wazuh-logtest",
+            "body": "{dim:**Phase 2: Completed decoding.}\n    name: {str:'pf'}\n    action: {err:'block'}\n    srcip: {key:'10.0.10.5'}\n    dstip: {key:'192.168.1.10'}\n    dstport: {hl:'8080'}\n{dim:**Phase 3: Completed filtering (rules).}\n    id: {alert:'87701'}\n    level: {alert:'5'}\n    description: {str:'pfSense firewall drop event.'}"
+          },
+          "phase": "kurulum"
+        },
+        {
+          "tag": {
+            "tr": "Ayrıştırma",
+            "en": "Decoding"
+          },
+          "focus": [
+            1,
+            2
+          ],
+          "title": {
+            "tr": "Özel decoder alanları ayıracak",
+            "en": "A custom decoder will extract the fields"
+          },
+          "text": {
+            "tr": "pfSense engellediği her paket için tek satırlık bir filterlog kaydı yazıyor ve bu kayıtlar Syslog ile Wazuh'a zaten ulaşıyor. Hazır pf decoder'ı kaynak, hedef, port ve eylemi çıkarıyor; planım bu kayıtları laboratuvarıma göre ayrıştıran özel decoder'lar yazmak.",
+            "en": "pfSense writes a one-line filterlog entry for every packet it blocks, and these entries already reach Wazuh over Syslog. The built-in pf decoder extracts source, destination, port and action; my plan is to write custom decoders that parse them for my lab."
+          },
+          "code": {
+            "icon": "≡",
+            "title": "filterlog",
+            "body": "5,,,1000000103,em2,match,{err:block},in,4,0x0,,64,41522,0,DF,6,tcp,60,{key:10.0.10.5},{key:192.168.1.10},51544,{hl:8080},0,S,…"
+          },
+          "phase": "alarm"
+        },
+        {
+          "tag": {
+            "tr": "Alarm",
+            "en": "Alerts"
+          },
+          "tone": "alert",
+          "focus": [
+            2
+          ],
+          "title": {
+            "tr": "Kurallar olayları uyarıya dönüştürecek",
+            "en": "Rules will turn events into alerts"
+          },
+          "text": {
+            "tr": "Ayrıştırılan alanlara göre alarm kuralları yazılacak. Örneğin Wazuh'un 87702 kuralı, aynı kaynaktan 45 saniye içinde 18 engel gelirse seviye 10 alarm üretiyor; benzer eşikleri kendi senaryolarıma uyarlamak istiyorum.",
+            "en": "Alert rules will be written on top of the decoded fields. For example, Wazuh rule 87702 raises a level 10 alert when 18 blocks come from the same source within 45 seconds; I want to adapt similar thresholds to my own scenarios."
+          },
+          "phase": "alarm"
+        },
+        {
+          "tag": {
+            "tr": "Yanıt",
+            "en": "Response"
+          },
+          "focus": [
+            2,
+            1
+          ],
+          "title": {
+            "tr": "Active Response otomatik yanıt verecek",
+            "en": "Active Response will react automatically"
+          },
+          "text": {
+            "tr": "Belirli bir alarm geldiğinde Wazuh'un Active Response özelliğiyle saldırgan IP'yi otomatik olarak engellemeyi hedefliyorum.",
+            "en": "When a specific alert fires, I aim to block the attacking IP automatically with Wazuh Active Response."
+          },
+          "phase": "alarm"
+        }
+      ],
       "images": [],
       "tags": [
         "pfSense",
@@ -71,7 +276,12 @@
         "SIEM",
         "Kali Linux",
         "Syslog",
-        "Ubuntu Server"
+        "Ubuntu Server",
+        {
+          "tr": "Alarm kuralları",
+          "en": "Alert rules"
+        },
+        "Active Response"
       ],
       "links": [
         {
@@ -82,73 +292,6 @@
           "url": "https://lnkd.in/dKVR5D8c"
         }
       ],
-      "repo": ""
-    },
-    {
-      "title": {
-        "tr": "Wazuh için pfSense decoder ve alarm kuralları",
-        "en": "pfSense decoders and alert rules for Wazuh"
-      },
-      "status": "wip",
-      "summary": {
-        "tr": "Laboratuvarın bir sonraki adımı: pfSense günlüklerini Wazuh'ta ayrıştıran özel decoder'lar ve alarm kurallarıyla otomatik uyarı (Alerting) ve aktif yanıt (Active Response) kurmak.",
-        "en": "The lab's next step: custom decoders that parse pfSense logs in Wazuh, plus alert rules for automatic alerting and Active Response."
-      },
-      "flowTitle": {
-        "tr": "Planlanan akış",
-        "en": "Planned flow"
-      },
-      "flow": [
-        {
-          "name": "pfSense filterlog",
-          "role": {
-            "tr": "Ham kayıt",
-            "en": "Raw log"
-          }
-        },
-        {
-          "name": {
-            "tr": "Özel decoder",
-            "en": "Custom decoder"
-          },
-          "role": {
-            "tr": "Alanları ayırır",
-            "en": "Extracts the fields"
-          }
-        },
-        {
-          "name": {
-            "tr": "Alarm kuralları",
-            "en": "Alert rules"
-          },
-          "role": {
-            "tr": "Uyarı üretir",
-            "en": "Raises alerts"
-          },
-          "tone": "alert"
-        },
-        {
-          "name": "Active Response",
-          "role": {
-            "tr": "Otomatik yanıt",
-            "en": "Automatic response"
-          }
-        }
-      ],
-      "images": [],
-      "tags": [
-        "Wazuh",
-        {
-          "tr": "Decoder",
-          "en": "Decoders"
-        },
-        {
-          "tr": "Alarm kuralları",
-          "en": "Alert rules"
-        },
-        "Active Response"
-      ],
-      "links": [],
       "repo": ""
     }
   ]

@@ -623,6 +623,7 @@ main::before {
 
 /* projeler */
 .cases { display: grid; gap: 20px; }
+.cases-more { margin-top: 6px; }
 .case {
   display: grid;
   border-radius: var(--r-xl);

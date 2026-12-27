@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr" data-theme="dark" class="pj">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projeler | Serkan Çolak</title>
+  <meta name="description" content="Serkan Çolak'ın güvenlik laboratuvarları ve projeleri; her biri 3D şeması ile adım adım.">
+  <meta name="theme-color" content="#070d18">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projeler | Serkan Çolak">
+  <meta property="og:description" content="Güvenlik laboratuvarları ve projeler, 3D şemalarla adım adım.">
+  <meta property="og:url" content="https://oxint.github.io/projeler/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070d18'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V9z' fill='none' stroke='%235ab0ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='15' r='2.6' fill='%23ffb23e'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null, l = null;
+      try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = 'dark';
+      if (l !== 'tr' && l !== 'en') l = (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+      d.setAttribute('data-theme', t);
+      d.lang = l;
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/projeler.css">
+  <script type="module" src="/assets/js/projeler.js"></script>
+</head>
+<body>
+  <a class="skip" href="#view" data-i18n="skip">İçeriğe geç</a>
+
+  <header class="nav" id="nav" data-intro>
+    <a class="brand" href="/" aria-label="Serkan Çolak">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5l9 3.4v6.6c0 5.8-3.9 10.3-9 12.6-5.1-2.3-9-6.8-9-12.6V7.9z"/><circle cx="16" cy="15" r="2.8"/></svg>
+      <span>Serkan Çolak</span>
+    </a>
+    <nav class="nav-main" aria-label="Ana menü" data-i18n-aria="nav.label">
+      <ul>
+        <li><a href="/#olay" data-i18n="nav.story">Olay akışı</a></li>
+        <li><a href="/projeler/" aria-current="page" data-route data-i18n="nav.projects">Projeler</a></li>
+        <li><a href="/#yetkinlik" data-i18n="nav.skills">Yetkinlikler</a></li>
+        <li><a href="/#hakkimda" data-i18n="nav.about">Hakkımda</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="cmd-btn" id="cmd-btn" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <span class="cmd-btn-text" data-i18n="cmd.open">Komutlar</span>
+        <span class="cmd-btn-menu" data-i18n="nav.menu">Menü</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <div class="lang" role="group" aria-label="Dil seçimi" data-i18n-aria="nav.lang">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Açık temaya geç">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg>
+      </button>
+      <a class="nav-cta" href="/#iletisim" data-i18n="nav.contact">İletişim</a>
+    </div>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="stage-sticky" aria-hidden="true">
+      <canvas id="scene"></canvas>
+      <div class="scene-labels" id="scene-labels"></div>
+      <div class="shade shade-l"></div>
+      <div class="shade shade-r"></div>
+      <div class="shade shade-b"></div>
+      <ol class="rail" id="rail"></ol>
+    </div>
+    <div class="pj-view" id="view" tabindex="-1">
+      <noscript><p class="pj-noscript">Bu sayfa projeleri JavaScript ile gösteriyor. Projelerin özetini <a href="/#projeler">ana sayfada</a> bulabilirsin.</p></noscript>
+    </div>
+  </div>
+
+  <main id="icerik" class="pj-after" tabindex="-1" hidden></main>
+
+  <footer class="footer">
+    <p>© <span id="yil">2026</span> Serkan Çolak. <span data-i18n="footer.fine">GitHub Pages üzerinde yayınlanıyor.</span></p>
+    <a href="https://github.com/oxint/oxint.github.io" target="_blank" rel="noopener" data-i18n="footer.source">Sitenin kaynak kodu</a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Görsel görüntüleyici" data-i18n-aria="lb.label">
+    <button class="icon-btn lb-close" id="lb-close" type="button" aria-label="Kapat" data-i18n-aria="lb.close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <figure>
+      <img id="lb-img" alt="">
+      <figcaption><span id="lb-cap"></span><span id="lb-count"></span></figcaption>
+    </figure>
+    <button class="icon-btn lb-prev" id="lb-prev" type="button" aria-label="Önceki" data-i18n-aria="lb.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="icon-btn lb-next" id="lb-next" type="button" aria-label="Sonraki" data-i18n-aria="lb.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </dialog>
+
+  <dialog class="cmd" id="cmd" aria-label="Komut paleti" data-i18n-aria="cmd.label">
+    <div class="cmd-box">
+      <div class="cmd-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input id="cmd-input" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Bir komut yaz ya da ara" data-i18n-ph="cmd.placeholder" data-i18n-aria="cmd.placeholder">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox"></div>
+    </div>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.46h-4v-5.73c0-1.37-.02-3.13-1.9-3.13-1.91 0-2.2 1.49-2.2 3.03v5.83h-4z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.3-.3-4.7-1.1-4.7-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .9-.3 2.8 1a9.6 9.6 0 0 1 5.1 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.7 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8z"/></symbol>
+  </svg>
+</body>
+</html>
